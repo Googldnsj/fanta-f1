@@ -56,7 +56,7 @@ async function start(){
     box.append(rs,el('button',{onclick:()=>run('score_round',{rnd:+rs.value})()},'Score this weekend now'));
     const kinds=[['Driver of the day',1],['Track record',5],['Fastest pit stop',2],['Penalty 6s or more',-5],['Penalty 5s or less',-3],['Correction','']];
     const who=el('select',null,teams.flatMap(t=>t.drivers).map(d=>el('option',{value:d},d))),kind=el('select',null,kinds.map((k,i)=>el('option',{value:i},k[0]+(k[1]===''?'':' ('+k[1]+')')))),amount=input('Points (only for Correction)','number');
-    box.append(h2('Add by hand'),el('small',null,'Driver of the day and track records are never automatic.'),who,kind,amount,el('button',{onclick:()=>{const k=kinds[+kind.value],p=k[1]===''?+amount.value:k[1];if(!p){msg='Enter the points';return draw()}act(db.from('extras').insert({round_id:+rs.value,driver:who.value,label:k[0],points:p}))}},'Add to selected weekend'),
+    box.append(h2('Add by hand'),el('small',null,'Add driver of the day, fastest pit stop and track records after each race.'),who,kind,amount,el('button',{onclick:()=>{const k=kinds[+kind.value],p=k[1]===''?+amount.value:k[1];if(!p){msg='Enter the points';return draw()}act(db.from('extras').insert({round_id:+rs.value,driver:who.value,label:k[0],points:p}))}},'Add to selected weekend'),
      ...extras.map(e=>el('button',{onclick:()=>act(db.from('extras').delete().eq('id',e.id))},'Remove: '+(rounds.find(r=>r.id===e.round_id)?.name||'')+' '+e.driver+' '+e.label+' '+e.points)));
    }
    out.push(box);
