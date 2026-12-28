@@ -7,3 +7,4 @@ button,input,select{box-sizing:border-box;width:100%;font:inherit;color:inherit;
 button{cursor:pointer}.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 [aria-pressed=true]{border-color:var(--red);background:var(--sel);font-weight:700}
 .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer}summary .row{display:inline-flex;width:calc(100% - 1.6em);vertical-align:middle;border:0}
