@@ -1,0 +1,5 @@
+-- Official 2027 calendar. Picks close Thursday 20:00 Italian time before each race.
+insert into rounds(id,name,lock_at)
+select id, name||' Grand Prix', ((d - ((extract(isodow from d)::int+3)%7)) + time '20:00') at time zone 'Europe/Rome'
+from (values (1,'Bahrain',date '2027-03-14'),(2,'Saudi Arabian','2027-03-21'),(3,'Australian','2027-04-04'),(4,'Japanese','2027-04-11'),(5,'Chinese','2027-04-18'),(6,'Miami','2027-05-02'),(7,'Canadian','2027-05-23'),(8,'Monaco','2027-06-06'),(9,'Portuguese','2027-06-20'),(10,'British','2027-07-04'),(11,'Austrian','2027-07-11'),(12,'Belgian','2027-07-25'),(13,'Hungarian','2027-08-01'),(14,'Italian','2027-09-05'),(15,'Spanish','2027-09-12'),(16,'Azerbaijan','2027-09-26'),(17,'Turkish','2027-10-03'),(18,'Singapore','2027-10-10'),(19,'United States','2027-10-24'),(20,'Mexico City','2027-10-31'),(21,'São Paulo','2027-11-07'),(22,'Las Vegas','2027-11-20'),(23,'Qatar','2027-12-05'),(24,'Abu Dhabi','2027-12-12')) v(id,name,d)
+on conflict (id) do update set name=excluded.name, lock_at=excluded.lock_at;
