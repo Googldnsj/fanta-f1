@@ -26,4 +26,3 @@ end $$;
 
 revoke execute on function join_my_team(), set_member(int,text), claim_team(int,text) from public, anon, authenticated;
 grant execute on function join_my_team(), set_member(int,text) to authenticated;
-insert into members values (2,'googldnsj@gmail.com');
